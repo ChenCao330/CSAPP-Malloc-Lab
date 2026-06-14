@@ -1,7 +1,6 @@
 """面试版：Workflow（任务 + 依赖），支持 add_task / add_dependency / order / 深拷贝。"""
 
 from collections import deque
-from copy import deepcopy
 
 
 class Workflow:
@@ -41,7 +40,11 @@ class Workflow:
         return res
 
     def copy(self):
-        return deepcopy(self)
+        # 手写深拷贝：新建对象，逐个复制 tasks 和 deps（set 也要新建）
+        new = Workflow()
+        new.tasks = dict(self.tasks)
+        new.deps = {t: set(prereqs) for t, prereqs in self.deps.items()}
+        return new
 
 
 if __name__ == "__main__":

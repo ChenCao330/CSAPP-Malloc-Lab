@@ -7,7 +7,7 @@
 | 添加任务      | `add_task(name)`                      | 名字即 id，重复会报错。               |
 | 添加依赖      | `add_dependency(task, depends_on)`    | `task` 依赖 `depends_on`，后者先执行。 |
 | 排序          | `order()`                             | 拓扑排序（Kahn），有环抛异常。        |
-| 深拷贝        | `copy()`                              | `deepcopy`，与原对象完全独立。        |
+| 深拷贝        | `copy()`                              | 手写深拷贝（新建 dict/set），与原对象完全独立。 |
 
 ## 运行
 
